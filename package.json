@@ -5,7 +5,7 @@
   "type": "commonjs",
   "main": "src/node app.js",
   "scripts": {
-    "start": "npx nodeman"
+    "start": "npx nodemon"
   },
   "dependencies": {
     "express": "^5.3.0",
