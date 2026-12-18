@@ -1,0 +1,65 @@
+PRINT9JA — COMPLETE CONNECTED SHOPPING + CHECKOUT FLOW
+
+PROJECT ROOT
+my-app/
+  src/
+    App.tsx
+    App.css
+    main.jsx
+    addon-pages.css
+    context/StoreContext.jsx
+    data/products.js
+    pages/
+      Cart.jsx
+      Confirmation.jsx
+      Dashboard.jsx
+      Login.jsx
+      OrderDetails.jsx
+      Payment.jsx
+      ProductDetails.jsx
+      Products.jsx
+
+CUSTOMER JOURNEY
+1. Customer sees products on the homepage catalogue or /products.
+2. Add to Cart stores the product, chosen package, quantity and options in one shared cart.
+3. The cart icon on every route displays the live item count. Cart data persists in this browser using localStorage.
+4. When a signed-out customer opens /cart with items, the cart appears behind a sign-in/create-account popup.
+5. After sign-in or account creation, the customer continues to /order-details.
+6. Customer enters name, email, phone, delivery address, city/state and extra instructions.
+7. Customer reviews the order summary and continues to /payment.
+8. Customer chooses bank transfer or asks Print9ja to contact them to arrange payment.
+9. The order is saved and the customer sees /payment-confirmation.
+10. The customer can return to the homepage.
+
+INSTALLATION
+1. Make a backup of your existing project folder.
+2. Extract this ZIP and merge its my-app folder into:
+   C:\Users\USER\newappt\my-app
+3. Replace these files with the versions in this package:
+   - src/App.tsx
+   - src/main.jsx
+   - src/App.css (the original App.css supplied for this project is included unchanged)
+   - src/addon-pages.css
+   - src/context/StoreContext.jsx
+   - src/data/products.js
+   - src/pages/Cart.jsx
+   - src/pages/Confirmation.jsx
+   - src/pages/Login.jsx
+   - src/pages/OrderDetails.jsx
+   - src/pages/Payment.jsx
+   - src/pages/Products.jsx
+   - src/pages/ProductDetails.jsx
+4. KEEP your existing category component. App.tsx expects it at:
+   src/Category.jsx OR src/Category.tsx
+   If your category file is currently in src/pages/, change the Category import line in App.tsx to: import Category from "./pages/Category";
+5. Keep your existing public images, logo, video and media folders. Homepage images are referenced from /products/ and the add-on catalogue uses /media/products/.
+6. Ensure react, react-dom and react-router-dom are installed. This package does not replace package.json.
+7. Run in the my-app terminal:
+   npm run dev
+
+IMPORTANT LIMITATIONS
+- The account creation/sign-in included here is a FRONT-END DEMO. It stores a simple customer profile in this browser; it is not secure production authentication and does not store or verify passwords.
+- The payment step is also a DEMO. No card/bank payment is charged, no bank account details are invented, and no transaction is verified. The bank-transfer option is marked as awaiting manual verification. Connect Paystack, Flutterwave or another payment provider through a secure backend before taking real payments.
+- Orders and cart are saved in localStorage on the current browser/device only. A production store needs a backend/database and server-side order management.
+- Product prices are the sample values already supplied for this project. Confirm prices and quotations before publishing.
+- The original homepage sections and App.css are retained. The homepage catalogue now writes to the same cart used by the Products page.

@@ -1,0 +1,6 @@
+import { Link, useParams } from "react-router-dom";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { categories, products } from "../data/products.js";
+import ProductCard from "../components/ProductCard.jsx";
+import "../product-catalogue.css";
+export default function CategoryPage(){const {categorySlug}=useParams();const category=categories.find(c=>c.slug===categorySlug);if(!category)return <main className="p9x-catalogue-page"><h1>Category not found</h1><Link to="/category">Back to categories</Link></main>;const items=products.filter(p=>p.categorySlug===categorySlug);return <main className="p9x-catalogue-page"><Link to="/category" className="p9x-back-link"><ArrowLeft size={16}/> All categories</Link><header className="p9x-catalogue-hero p9x-category-detail-hero"><span>PRINT9JA COLLECTION / {category.name.toUpperCase()}</span><h1>{category.name}</h1><p>{category.description}</p><small>Showing {items.length} carefully selected products</small></header><div className="p9x-products-grid p9x-full-products">{items.map(product=><ProductCard key={product.id} product={product}/>)}</div><div className="p9x-category-bottom"><Link to="/category"><ArrowLeft size={16}/> Explore other categories</Link><Link to="/products">View complete catalogue <ArrowRight size={16}/></Link></div></main>}

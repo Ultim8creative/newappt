@@ -1,0 +1,17 @@
+PRINT9JA QUICK CHECKOUT POPUP
+
+When any catalogue item is added to cart, an animated responsive checkout popup opens immediately.
+The popup shows the recently added item, the current cart, quantity controls, remove controls, subtotal,
+and a customer details form. Customer details are saved to the existing checkout context. Continuing
+opens the existing payment flow; signed-in customers go to /payment, while guests are sent to login
+with /payment as their return destination.
+
+New files:
+- src/components/CartQuickCheckout.jsx
+- src/components/CartQuickCheckout.css
+
+Updated files:
+- src/context/StoreContext.jsx
+- src/App.tsx
+
+The existing Paystack and OPay payment pages remain the final payment steps.

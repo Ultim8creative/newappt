@@ -1,0 +1,52 @@
+PRINT9JA PAYSTACK INTEGRATION — SETUP
+
+WHAT IS INCLUDED
+- Paystack hosted checkout from the existing Payment page.
+- Backend transaction initialization using the server-side product catalogue prices (browser prices are ignored).
+- Server-side transaction verification of status, reference, currency and exact amount.
+- Paystack card, bank, bank transfer, USSD, QR and mobile money channels where enabled for your Paystack account.
+- Existing OPay manual transfer and arrange-payment options remain available.
+
+IMPORTANT SECURITY / DEPLOYMENT NOTES
+1. The included server uses an in-memory pending-order map for local testing. It is NOT production-ready order storage. Before launch, replace it with a persistent database and add authenticated order ownership, rate limiting, request validation, logging and webhook handling.
+2. Do not put your Paystack secret key in src/, VITE_ variables, frontend code, Git, or send it in chat. Keep it only in server/.env.
+3. Use a Paystack TEST secret key first. Never use a live key until you have completed test transactions and deployed the backend over HTTPS.
+4. Product prices are read from src/data/products.js on the server. Quote-only products cannot be paid online through this implementation.
+5. Options/finishing/custom delivery surcharges are not priced by this first integration. The checkout amount is catalogue unit price multiplied by cart quantity. Confirm any extra charges separately before accepting payment.
+
+LOCAL SETUP (Windows PowerShell)
+A. Frontend
+- Keep your existing root package.json and node_modules.
+- Merge the included src files into your existing my-app/src folder, replacing only the matching files.
+- Keep your existing App.css, Category.css, public folder, logo and media files unchanged.
+
+B. Backend
+- Open a NEW terminal in: C:\Users\USER\newappt\my-app\server
+- Run: npm install
+- Copy .env.example to .env
+- Open server/.env and replace the placeholder with your Paystack TEST secret key from your Paystack dashboard:
+  PAYSTACK_SECRET_KEY=sk_test_your_real_test_key
+- Do not share the secret key with anyone.
+- Run: npm run dev
+
+C. Frontend
+- Open another terminal in: C:\Users\USER\newappt\my-app
+- Run your usual frontend command: npm run dev
+- Open the Vite URL, add a priced product to cart, enter customer details, then choose Pay online with Paystack.
+
+D. Testing
+- Use Paystack test credentials/test payment methods from the official Paystack testing guide.
+- Test successful, failed and abandoned payments.
+- Confirm that only a server-verified successful payment with the exact amount and NGN currency reaches the paid confirmation page.
+
+PRODUCTION
+- Deploy the Node server and React app on HTTPS.
+- Set FRONTEND_URL to the exact deployed frontend origin.
+- Set VITE_API_URL in the frontend build environment to your deployed backend base URL (no trailing slash).
+- Configure a Paystack webhook URL on your backend and verify webhook signatures. The current package verifies on customer return; a persistent database plus webhook processing is required for reliable production fulfilment.
+- Do not deliver printed goods based only on the browser redirect. Check the verified payment record / webhook in your backend.
+
+Official documentation:
+https://paystack.com/docs/v2/payments/online/quickstart
+https://paystack.com/docs/api/transaction/
+https://paystack.com/docs/payments/webhooks/

@@ -1,0 +1,27 @@
+PRINT9JA — FIXED NAVIGATION + FLOATING ASK AI
+
+WHAT IS INCLUDED
+- The existing navigation bar stays fixed at the top while visitors scroll. The original App.css already uses position: fixed and body top padding; it has been preserved.
+- A floating Ask AI button appears at the bottom-right of every page.
+- The assistant answers from the server-side 80-product catalogue, using listed prices where available and directing customers to request quotes for products without a fixed price.
+- The AI request is sent through the Node.js backend. The OpenAI API key is never placed in frontend code.
+
+ACTIVATE THE AI
+1. Open my-app/server/.env (create it by copying .env.example if it does not exist).
+2. Keep your existing PAYSTACK_SECRET_KEY, PORT, FRONTEND_URL and ADMIN_TOKEN settings.
+3. Add your own OpenAI API key privately:
+   OPENAI_API_KEY=your-real-key
+   OPENAI_MODEL=gpt-4o-mini
+4. Save the file and restart the backend from my-app/server:
+   npm install
+   npm run dev
+5. In another terminal, start the frontend from my-app:
+   npm run dev
+6. Open http://localhost:5173 and use the Ask AI button at the bottom-right.
+
+IMPORTANT
+- No OpenAI API key is included. You must create/provide your own key through your OpenAI account and add it only to server/.env.
+- Never paste the key into React files, GitHub, or customer-facing pages.
+- AI answers are generated and can be mistaken. The widget advises customers to confirm quotations and order-specific details with Print9ja.
+- Your fixed navbar styling in src/App.css was already present in the uploaded project and was not redesigned.
+- Existing landing-page sections and src/App.css were left unchanged.

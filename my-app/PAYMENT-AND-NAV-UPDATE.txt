@@ -1,0 +1,32 @@
+PRINT9JA PAYMENT, NAVIGATION & RECOMMENDATIONS UPDATE
+
+WHAT CHANGED
+1. Payment page redesigned with a clean, modern checkout layout inspired by common payment checkout patterns.
+2. Bank transfer instructions now show:
+   Provider: OPay
+   Account number: 8060415370
+   Account name: Print9ja Gifts and signs Ltd.
+3. Added copy-account-number control, order summary, optional transfer reference, and a checkbox acknowledging manual verification.
+4. After the customer clicks "I've made the transfer", a confirmation popup asks them to confirm submission. The popup explicitly says this is NOT proof that funds have been received. The order remains pending manual verification.
+5. Added a "You may be interested in these" section after routed pages, showing curated/random selections from all four categories. Each category row shows four product cards and a fifth blurred See more card linking to that category.
+6. Contact, account and cart navigation items now use compact icons; cart quantity badge remains visible.
+
+INSTALL
+1. Extract this ZIP.
+2. Merge the included my-app folder into your existing project at C:\Users\USER\newappt\my-app.
+3. Replace the included files when prompted. Keep your existing public folder, images, logo and videos.
+4. Keep your existing package.json and node_modules.
+5. Run npm run dev.
+
+FILES ADDED/UPDATED
+- src/App.tsx
+- src/pages/Payment.jsx
+- src/pages/Recommendations.jsx (new)
+- src/payment-page.css (new)
+- src/product-catalogue.css
+
+IMPORTANT PAYMENT LIMITATION
+This is a bank-transfer instruction and order-submission flow, not an automatic Paystack integration. The site cannot confirm that money has arrived in the OPay account. Orders are marked pending manual verification. Before production, connect a secure backend and a payment provider or a verified bank transaction reconciliation service. Never put secret API keys in frontend code.
+
+ACCOUNT DETAILS
+The account details are displayed exactly as supplied for this update. Please verify them in your OPay business account before publishing the website.

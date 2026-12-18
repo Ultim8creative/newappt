@@ -1,0 +1,54 @@
+[
+  {
+    "id": "P9-06166389",
+    "items": [
+      {
+        "key": "2-{\"size\":\"DL\",\"material\":\"Standard Paper\",\"quantityLabel\":\"Standard package\"}",
+        "product": {
+          "id": 2,
+          "name": "Branded Envelopes",
+          "description": "Custom printed envelopes for professional correspondence.",
+          "image": "/products/envelope.png",
+          "sizes": [
+            "DL",
+            "A5",
+            "A4"
+          ],
+          "materials": [
+            "Standard Paper",
+            "Premium Paper"
+          ],
+          "basePrice": 20000,
+          "price": 20000,
+          "unit": "Standard package",
+          "category": "Landing page catalogue"
+        },
+        "quantity": 1,
+        "options": {
+          "size": "DL",
+          "material": "Standard Paper",
+          "quantityLabel": "Standard package"
+        }
+      }
+    ],
+    "total": 20000,
+    "details": {
+      "name": "Ridwan",
+      "email": "kkk@gmail.com",
+      "phone": "22222222",
+      "address": "1235",
+      "city": "234",
+      "notes": ""
+    },
+    "payment": {
+      "method": "bank-transfer",
+      "submittedAt": "2026-12-17T11:16:06.389Z",
+      "transferReference": "",
+      "paymentStatus": "Awaiting manual transfer verification"
+    },
+    "paymentStatus": "Awaiting transfer verification",
+    "status": "Order received",
+    "createdAt": "2026-12-17T11:16:06.389Z",
+    "receivedAt": "2026-12-17T11:16:07.516Z"
+  }
+]

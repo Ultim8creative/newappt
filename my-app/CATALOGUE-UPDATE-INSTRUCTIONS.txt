@@ -1,0 +1,12 @@
+PRINT9JA EXPANDED CATALOGUE UPDATE
+
+1. Extract this ZIP. Merge the my-app folder into C:\Users\USER\newappt\my-app.
+2. Replace the included files when Windows asks. Keep your public folder, logo, videos and existing App.css.
+3. New routes: /category (category dashboard), /category/corporate-branding, /category/event-branding, /category/personal-branding, /category/school-branding, /products and /products/:slug.
+4. There are 20 products in each of the four categories (80 total). Category dashboard previews four clear cards and a fifth blurred Show more tile.
+5. Each product has quantity choices 100, 200, ... 1,000; size, material, finish, colour; wishlist; details; and add-to-cart.
+6. Product images are expected under public/media/products/ using the image names in src/data/products.js. Missing images fall back to /print9ja-logo.png.
+7. Only established 100-piece prices previously supplied/used are shown. Higher quantities and unpriced products request a quote rather than assuming linear bulk pricing. Confirm all prices before publishing.
+8. Wishlist is stored in localStorage on the current browser. This is a front-end demo; production wishlist/accounts/orders need backend persistence.
+9. Run npm run dev. Existing package.json and dependencies are not replaced. lucide-react is used for icons (already present in the project context).
+10. App.css is retained as-is. The original landing page sections are kept; the Category route now uses the new category dashboard.

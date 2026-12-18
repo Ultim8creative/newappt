@@ -1,0 +1,17 @@
+PRINT9JA GLOBAL FLOATING BUTTONS AND FIXED NAVIGATION
+
+Included:
+- The navigation bar is fixed at the top of the viewport and remains visible while scrolling.
+- Ask AI is mounted once at the application root, outside the page routes, so it appears on every page.
+- WhatsApp is mounted once at the application root, outside the page routes, so it appears on every page.
+- WhatsApp button opens a chat with Print9ja at +234 813 855 2507.
+
+Files:
+- src/App.tsx
+- src/App.css
+- src/components/AskAI.css
+- src/components/FloatingWhatsApp.jsx
+- src/components/FloatingWhatsApp.css
+
+No existing homepage sections or original landing-page styling rules were intentionally redesigned.
+The AI chat still requires OPENAI_API_KEY in server/.env and a running backend.

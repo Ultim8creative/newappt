@@ -1,0 +1,15 @@
+PRINT9JA ADMIN DASHBOARD
+
+NAVIGATION
+- The main navigation bar is now fixed at the top while scrolling.
+- Open the admin area at http://localhost:5173/admin
+
+SERVER SETUP
+1. In server/.env, set ADMIN_TOKEN to a long private random value.
+2. Keep PAYSTACK_SECRET_KEY private in the same server/.env file.
+3. Run the API from the server folder with npm install, then npm run dev.
+4. Start the React app in a second terminal with npm run dev.
+5. Visit /admin and enter the ADMIN_TOKEN value.
+
+ORDER STORAGE
+Orders submitted through the website are saved by the API in server/data/orders.json. Paystack orders are initially pending and are marked Paid only after successful server-side Paystack verification. Back up this file. This JSON-file storage is suitable for local testing/small demos only; use a database and deploy persistent storage before production. Do not expose ADMIN_TOKEN or PAYSTACK_SECRET_KEY in frontend code or share them publicly.
